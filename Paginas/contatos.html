@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Clínica Vida & Saúde - Contato</title>
+    
+    <!-- Estilo da caixinha vermelha de erro (Toast Flutuante) -->
+    <style>
+        #alerta-erro {
+            visibility: hidden;
+            min-width: 280px;
+            max-width: 360px;
+            background-color: #d9534f; /* Vermelho alerta */
+            color: #ffffff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 14px 20px;
+            position: fixed;
+            z-index: 1000;
+            right: 20px;
+            bottom: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.4;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.4s ease, bottom 0.4s ease, visibility 0.4s;
+        }
+
+        /* Classe acionada pelo JS para fazer a caixinha subir e aparecer */
+        #alerta-erro.exibir {
+            visibility: visible;
+            opacity: 1;
+            bottom: 40px; /* Desliza para cima */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Menu de Navegação Padrão -->
+    <nav>
+        <ul>
+            <li><a href="index.html">Página Principal</a></li>
+            <li><a href="sobre.html">Sobre a clínica</a></li>
+            <li><a href="horarios.html">Horário de Atendimento</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+    <hr>
+
+    <!-- Header da Página -->
+    <header>
+        <img src="https://via.placeholder.com/800x200?text=Header+Contato" alt="Recepção de atendimento da clínica" width="100%">
+    </header>
+    <hr>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <section>
+            <h1>Fale Conosco</h1>
+            
+            <h3>Canais de Atendimento</h3>
+            <p><strong>Telefone Fixo:</strong> (11) 4004-1234</p>
+            <p><strong>WhatsApp:</strong> (11) 99999-8888</p>
+            <p><strong>Endereço:</strong> Av. Principal, nº 1000 - Centro, São Paulo - SP</p>
+
+            <h3>Nossa Localização</h3>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.197576953715!2d-46.65867542377312!3d-23.561349561655183!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce59c8da0aa315%3A0xd59f9431f2c9776a!2sAv.%20Paulista%20-%20Bela%20Vista%2C%20S%C3%A3o%20Paulo%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                width="100%" 
+                height="300" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </section>
+
+        <section>
+            <h3>Envie uma Mensagem</h3>
+            
+            <form id="formContato" onsubmit="return validarFormulario(event)">
+                <p>
+                    <label for="nome">Nome:</label><br>
+                    <input type="text" id="nome" name="nome">
+                </p>
+                <p>
+                    <label for="email">E-mail:</label><br>
+                    <input type="text" id="email" name="email">
+                </p>
+                <p>
+                    <label for="telefone">Telefone (DDD + 9 + 8 números):</label><br>
+                    <input type="text" id="telefone" name="telefone" placeholder="Ex: 11988887777">
+                </p>
+                <p>
+                    <label for="assunto">Assunto:</label><br>
+                    <input type="text" id="assunto" name="assunto">
+                </p>
+                <p>
+                    <label for="mensagem">Mensagem:</label><br>
+                    <textarea id="mensagem" name="mensagem" rows="5" cols="40"></textarea>
+                </p>
+                <p>
+                    <button type="submit">Enviar</button>
+                    <button type="reset">Limpar</button>
+                </p>
+            </form>
+        </section>
+    </main>
+    <hr>
+
+    <!-- Rodapé Padrão -->
+    <footer>
+        <p><strong>Clínica Médica Vida & Saúde</strong></p>
+        <p>Endereço: Av. Principal, nº 1000 - Centro</p>
+        <p>Telefone: (11) 4004-1234 | WhatsApp: (11) 99999-8888</p>
+        <p>&copy; 2026 Clínica Vida & Saúde. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Elemento da caixinha vermelha flutuante -->
+    <div id="alerta-erro"></div>
+
+    <!-- Script de Validação dos Campos -->
+    <script>
+        // Função para acionar a animação e exibir a mensagem de erro
+        function mostrarErro(mensagem) {
+            const caixa = document.getElementById("alerta-erro");
+            caixa.innerText = mensagem;
+            caixa.className = "exibir";
+
+            // Oculta o alerta após 4 segundos
+            setTimeout(function() {
+                caixa.className = caixa.className.replace("exibir", "");
+            }, 4000);
+        }
+
+        // Função de validação principal
+        function validarFormulario(event) {
+            event.preventDefault(); // Impede o envio padrão para validar via JS
+
+            const nome = document.getElementById("nome").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const telefone = document.getElementById("telefone").value.trim();
+            const assunto = document.getElementById("assunto").value.trim();
+            const mensagem = document.getElementById("mensagem").value.trim();
+
+            // 1. Validação do Nome: preenchimento obrigatório e sem números
+            const temNumero = /[0-9]/;
+            if (nome === "") {
+                mostrarErro("Este campo não é válido! Preencha o seu nome. Tente novamente.");
+                return false;
+            } else if (temNumero.test(nome)) {
+                mostrarErro("Nome não é válido! Não digite números no campo nome. Tente novamente.");
+                return false;
+            }
+
+            // 2. Validação do E-mail: presença de '@', formato válido e rejeição de domínios temporários
+            const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const provedoresTemporarios = [
+                "tempmail.com", "mailinator.com", "10minutemail.com", 
+                "guerrillamail.com", "dispostable.com", "yopmail.com"
+            ];
+            const partesEmail = email.split("@");
+            const dominio = partesEmail.length > 1 ? partesEmail[1].toLowerCase() : "";
+
+            if (email === "" || !formatoEmail.test(email)) {
+                mostrarErro("E-mail não é válido! Insira um endereço com '@' correto. Tente novamente.");
+                return false;
+            } else if (provedoresTemporarios.includes(dominio)) {
+                mostrarErro("E-mail temporário não é permitido. Utilize um e-mail válido. Tente novamente.");
+                return false;
+            }
+
+            // 3. Validação do Telefone: DDD (2 dígitos) + 9 + 8 dígitos (Total = 11 números)
+            const apenasNumerosTel = telefone.replace(/\D/g, "");
+            const regexTelefone = /^[1-9]{2}9[0-9]{8}$/;
+
+            if (!regexTelefone.test(apenasNumerosTel)) {
+                mostrarErro("Telefone não é válido! Digite o DDD + o 9 na frente e os 8 números. Tente novamente.");
+                return false;
+            }
+
+            // 4. Validação do Assunto
+            if (assunto === "") {
+                mostrarErro("Assunto não é válido! Preencha o campo assunto. Tente novamente.");
+                return false;
+            }
+
+            // 5. Validação da Mensagem
+            if (mensagem === "") {
+                mostrarErro("Mensagem não é válida! Escreva sua mensagem. Tente novamente.");
+                return false;
+            }
+
+            // Retorno de sucesso caso passe em todos os IFs
+            alert("Formulário enviado com sucesso!");
+            document.getElementById("formContato").reset();
+            return true;
+        }
+    </script>
+
+</body>
+</html>
