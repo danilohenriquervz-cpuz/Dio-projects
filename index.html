@@ -1,54 +1,94 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <title>Clínica do coração - Página Principal</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wikipédia, a enciclopédia livre</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Menu de Navegação Padrão -->
-    <nav>
-        <ul>
-            <li><a href="index.html">Página Principal</a></li>
-            <li><a href="sobre.html">Sobre a clínica</a></li>
-            <li><a href="horarios.html">Horário de Atendimento</a></li>
-            <li><a href="contato.html">Contato</a></li>
-        </ul>
-    </nav>
-    <hr>
+  <main class="pagina-principal">
 
-    <!-- Header da Página -->
-    <header>
-        <img src="https://via.placeholder.com/800x200?text=Header+Pagina+Principal" alt="Fachada da Clínica do coração" width="100%">
-    </header>
-    <hr>
+    <section class="banner-boas-vindas" aria-label="Boas-vindas">
+      <div class="boas-vindas-esquerda">
+        <h1>Boas-vindas à Wikipédia,</h1>
+        <p>a enciclopédia livre que todos podem editar.</p>
+      </div>
 
-    <!-- Conteúdo Principal -->
-    <main>
-        <section>
-            <h1>Bem-vindo à Clínica do coração</h1>
-            <p>Oferecemos um atendimento médico <strong>humanizado</strong>, <em>completo</em> e de alta excelência para você e sua família.</p>
-            <p>Nossa estrutura conta com equipamentos modernos e uma equipe multidisciplinar altamente qualificada em diversas especialidades médicas.</p>
-        </section>
-        
-        <section>
-            <h2>Nossos Diferenciais</h2>
-            <ul>
-                <li>Atendimento rápido e agendamento simplificado</li>
-                <li>Especialistas renomados nas mais diversas áreas</li>
-                <li>Ambiente confortável, seguro e totalmente acessível</li>
-            </ul>
-        </section>
-    </main>
-    <hr>
+      <div class="boas-vindas-direita">
+        <p class="estatisticas">
+          <strong>1 192 239</strong> artigos em português<br>
+          <strong>7 339</strong> editores ativos
+        </p>
+        <p class="links-ajuda">
+          Ajuda · Índice · Perguntas · Políticas · Portais
+        </p>
+      </div>
+    </section>
 
-    <!-- Rodapé Padrão -->
-    <footer>
-        <p><strong>Clínica do coração</strong></p>
-        <p>Endereço: Av. Principal, nº 120102 - rural</p>
-        <p>Telefone: (00) 0000-0001 | WhatsApp: (00) 000000-00001</p>
-        <p>&copy; 2007 Clínica do coração. Todos os direitos reservados.</p>
-    </footer>
+    <ul class="barra-categorias">
+      <li>Arte</li>
+      <li>Biologia</li>
+      <li>Ciência</li>
+      <li>Filosofia</li>
+      <li>Física</li>
+      <li>Geografia</li>
+      <li>História</li>
+      <li>Matemática</li>
+      <li>Química</li>
+    </ul>
+
+    <article class="artigo-destaque">
+      <header class="destaque-titulo">
+        <h2>Artigo em destaque</h2>
+      </header>
+
+      <div class="destaque-corpo">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ectopistes_migratorius_male.jpg/220px-Ectopistes_migratorius_male.jpg"
+          alt="Foto histórica de um pombo-passageiro"
+          class="foto-pombo"
+        >
+
+        <p>
+          <strong><a href="artigo.html">Pombo-passageiro</a></strong> ou <strong>pombo-viajante</strong>
+          (nome científico: <em><strong>Ectopistes migratorius</strong></em>) é uma espécie
+          extinta de pombo que era endêmica da América do Norte. Único membro do gênero
+          <em><strong>Ectopistes</strong></em>, a ave desapareceu na natureza por volta do ano 1900,
+          e o último exemplar conhecido, uma fêmea chamada Martha, morreu no Zoológico de Cincinnati
+          em 1 de setembro de 1914.
+        </p>
+
+        <p>
+          O pombo-passageiro apresentava dimorfismo sexual: tamanho e coloração dos machos
+          eram diferentes das fêmeas. O macho tinha 39 a 41 cm de comprimento, e eram principalmente
+          cinza nas partes superiores, mais claro na parte inferior, com penas iridescentes cor de
+          bronze no pescoço e manchas pretas nas asas. A fêmea media 38 a 40 cm e era mais opaca e
+          marrom do que o macho de um modo geral. Habitava principalmente as florestas decíduas do
+          leste da América do Norte e se reproduzia principalmente em torno dos Grandes Lagos.
+          <em><strong>(<a href="artigo.html">Artigo completo...</a>)</strong></em>
+        </p>
+
+        <div class="destaque-rodape">
+          <p class="recentes">
+            Destacados recentemente:
+            Courbet (couraçado de 1911) ·
+            Carlos Gomes ·
+            Classe <em>République</em>
+          </p>
+          <div class="rodape-inferior">
+            <span><strong>Compartilhe:</strong> 🟢 🔵 ⚫</span>
+            <span>
+              <strong>Artigos destacados:</strong> 1572 ·
+              <strong>Artigos bons:</strong> 2013
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </main>
 
 </body>
 </html>

@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #ffffff;
+  color: #202122;
+  margin: 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+a {
+  color: #3366cc;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.pagina-principal {
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* =========================================
+   1. QUADRO DE BOAS-VINDAS
+   ========================================= */
+.banner-boas-vindas {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid #c8ccd1;
+  padding: 18px 24px;
+  align-items: center;
+}
+
+.boas-vindas-esquerda {
+  text-align: center;
+  border-right: 1px solid #c8ccd1;
+  padding-right: 20px;
+}
+
+.boas-vindas-esquerda h1 {
+  font-variant: small-caps;
+  font-weight: normal;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0 0 6px 0;
+  color: #202122;
+}
+
+.boas-vindas-esquerda p {
+  margin: 0;
+  font-size: 15px;
+}
+
+.boas-vindas-direita {
+  text-align: center;
+  padding-left: 20px;
+}
+
+.estatisticas {
+  margin: 0 0 10px 0;
+  line-height: 1.5;
+}
+
+.links-ajuda {
+  font-size: 13px;
+  margin: 0;
+}
+
+.barra-categorias {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 2px;
+  list-style: none;
+  margin: 12px 0 16px 0;
+  padding: 2px;
+  border: 1px solid #eaecf0;
+  background-color: #ffffff;
+}
+
+.barra-categorias li {
+  text-align: center;
+  padding: 6px 4px;
+  font-size: 12px;
+  color: #202122;
+  border-top: 3px solid transparent;
+}
+
+.barra-categorias li:nth-child(1) { border-top-color: #998a2f; background-color: #f9f7ee; }
+.barra-categorias li:nth-child(2) { border-top-color: #52992e; background-color: #f1f8ed; }
+.barra-categorias li:nth-child(3) { border-top-color: #1e9e3e; background-color: #ebf8ee; }
+.barra-categorias li:nth-child(4) { border-top-color: #24968c; background-color: #ecf7f6; }
+.barra-categorias li:nth-child(5) { border-top-color: #2a6eb5; background-color: #edf3fa; }
+.barra-categorias li:nth-child(6) { border-top-color: #2b3ca6; background-color: #eef0fa; }
+.barra-categorias li:nth-child(7) { border-top-color: #822ba6; background-color: #f6eef9; }
+.barra-categorias li:nth-child(8) { border-top-color: #a62b70; background-color: #f9eef4; }
+.barra-categorias li:nth-child(9) { border-top-color: #a6332b; background-color: #faefee; }
+
+.artigo-destaque {
+  border: 1px solid #cedff2;
+  background-color: #f4f9fd;
+}
+
+.destaque-titulo {
+  background-color: #ffffff;
+  border-bottom: 1px solid #cedff2;
+  padding: 8px 16px;
+}
+
+.destaque-titulo h2 {
+  font-variant: small-caps;
+  font-weight: normal;
+  font-size: 22px;
+  color: #54595d;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.destaque-corpo {
+  padding: 16px;
+}
+
+.destaque-corpo p {
+  margin-top: 0;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.foto-pombo {
+  float: right;
+  width: 145px;
+  margin: 0 0 12px 16px;
+  border: 1px solid #c8ccd1;
+  background-color: #eaecf0;
+}
+
+.destaque-rodape {
+  clear: both;
+  margin-top: 14px;
+  font-size: 13px;
+}
+
+.destaque-rodape .recentes {
+  text-align: right;
+  margin-bottom: 8px;
+}
+
+.rodape-inferior {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
